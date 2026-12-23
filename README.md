@@ -2,7 +2,7 @@
 
 在 PICO Space Pro 的空间桌面上查看电池还在充电，还是插着电也在掉电。无需 Root，不申请联网权限。
 
-[下载 v3.1.0 APK](https://github.com/tailnode/PicoPower/releases/download/v3.1.0/PicoPower-3.1.0.apk) · [全部版本](https://github.com/tailnode/PicoPower/releases) · [MIT 许可](LICENSE)
+[下载 v1.0.0 APK](https://github.com/tailnode/PicoPower/releases/download/v1.0.0/PicoPower-1.0.0.apk) · [全部版本](https://github.com/tailnode/PicoPower/releases) · [MIT 许可](LICENSE)
 
 ![PicoPower 卡片示意图](docs/panel.svg)
 
@@ -13,7 +13,7 @@
 已在 PICO Space Pro 上验证。最低 Android 12（API 31），其他设备的窗口表现与电池数据支持可能不同。下载 APK 后使用设备支持的本地安装方式，或在已授权的 ADB 连接下执行：
 
 ```sh
-adb install -r PicoPower-3.1.0.apk
+adb install -r PicoPower-1.0.0.apk
 adb shell am start -n local.pico.power/.Power
 ```
 
