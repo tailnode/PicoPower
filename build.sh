@@ -22,7 +22,7 @@ javac --release 11 -encoding UTF-8 -classpath "$api" -d "$work" ./*.java
 java -cp "$work" local.pico.power.MeterTest
 (cd "$work" && jar cf app.jar $(find local -name '*.class' ! -name '*Test.class'))
 aapt2 compile --dir res -o "$work/resources.zip"
-aapt2 link -I "$api" --manifest AndroidManifest.xml -R "$work/resources.zip" -o "$work/base.apk"
+aapt2 link -I "$api" --manifest AndroidManifest.xml -o "$work/base.apk" "$work/resources.zip"
 compiler=(d8)
 if [[ -n ${D8_JAR:-} ]]; then
     compiler=(java -cp "$D8_JAR" com.android.tools.r8.D8)

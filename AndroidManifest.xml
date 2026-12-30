@@ -1,10 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.pico.power" android:versionCode="5" android:versionName="1.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.pico.power" android:versionCode="6" android:versionName="1.0.0">
  <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
- <application android:label="PicoPower" android:icon="@mipmap/picopower_battery" android:roundIcon="@mipmap/picopower_battery"
+ <application android:label="PicoPower" android:icon="@mipmap/ic_spatial_launcher" android:roundIcon="@mipmap/ic_spatial_launcher"
      android:allowBackup="false" android:theme="@android:style/Theme.Translucent.NoTitleBar">
-  <activity android:name=".Power" android:icon="@mipmap/picopower_battery"
+  <meta-data android:name="icon.3d.list" android:resource="@array/icon_3d_list"/>
+  <meta-data android:name="icon.sdf.list" android:resource="@array/icon_sdf_list"/>
+  <activity android:name=".Power"
       android:exported="true" android:resizeableActivity="true" android:screenOrientation="landscape">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
    <layout android:defaultWidth="320dp" android:defaultHeight="144dp" android:minWidth="200dp" android:minHeight="90dp" android:gravity="center"/>
