@@ -14,14 +14,13 @@ final class Feed {
     private final Handler main=new Handler(Looper.getMainLooper());
     Runnable screen;
     int mv,ua,temp=-999,plug=-1,minutes=-1;
-    double fraction=-1,now=Double.NaN,manual=Double.NaN;
+    double fraction=-1,now=Double.NaN;
     int maxUv,maxUa;
     double limit=Double.NaN;
-    long expiry;
     void sync(Context context){
         if(screen==null){
             if(worker!=null) worker.shutdownNow();
-            worker=null; manual=Double.NaN;
+            worker=null;
         } else if(worker==null){
             Context app=context.getApplicationContext();
             BatteryManager bm=app.getSystemService(BatteryManager.class);
@@ -41,10 +40,13 @@ final class Feed {
             },0,1,TimeUnit.SECONDS);
         }
     }
+    static double batteryFraction(Intent b){
+        int level=b.getIntExtra(EXTRA_LEVEL,-1), scale=b.getIntExtra(EXTRA_SCALE,0);
+        return scale>0 && level>=0 && level<=scale ? (double)level/scale : -1;
+    }
     void update(Intent data,int current,int charge){
         Intent b=data==null?new Intent():data;
-        int level=b.getIntExtra(EXTRA_LEVEL,-1), scale=b.getIntExtra(EXTRA_SCALE,0);
-        fraction=scale>0 && level>=0 && level<=scale ? (double)level/scale : -1;
+        fraction=batteryFraction(b);
         mv=b.getIntExtra(EXTRA_VOLTAGE,0);
         temp=b.getIntExtra(EXTRA_TEMPERATURE,-999);
         int source=b.getIntExtra(EXTRA_PLUGGED,-1);
@@ -52,7 +54,6 @@ final class Feed {
         int uv=b.getIntExtra("max_charging_voltage",-1);
         int amps=b.getIntExtra("max_charging_current",-1);
         boolean changed=source!=plug || uv!=maxUv || amps!=maxUa;
-        if(changed || SystemClock.elapsedRealtime()>=expiry) manual=Double.NaN;
         maxUv=uv; maxUa=amps; limit=Meter.supplyLimit(source,uv,amps);
         plug=source; ua=current;
         m.add(SystemClock.elapsedRealtime()/1000,ua,mv);
@@ -62,9 +63,4 @@ final class Feed {
     }
     void refresh(){if(screen!=null) screen.run();}
     String percent(){return fraction<0?"—":fmt("%.0f%%",fraction*100);}
-    String flow(){
-        double load=Meter.load(plug==0?0:manual,now);
-        String input=Double.isFinite(manual)?fmt("手填 %.1f W   ",manual):"";
-        return input+(Double.isFinite(load)?fmt("整机约 %.1f W",load):"");
-    }
 }

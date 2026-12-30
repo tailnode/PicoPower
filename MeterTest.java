@@ -6,9 +6,6 @@ public class MeterTest {
         check(Double.isNaN(Meter.power(Integer.MIN_VALUE,7600)));
         check(Double.isNaN(Meter.power(500000,0)));
         check(Meter.power(0,7600)==0);
-        check(Meter.load(15,-10)==25 && Meter.load(35,20)==15 && Meter.load(0,-12)==12);
-        check(Double.isNaN(Meter.load(Double.NaN,-10)) && Double.isNaN(Meter.load(5,6)));
-        check(Double.isNaN(Meter.load(-1,-10)) && Double.isNaN(Meter.load(250,10)));
         check(java.util.Arrays.equals(Meter.bounds(1920,1080,2.5f,false),new int[]{800,360}));
         check(java.util.Arrays.equals(Meter.bounds(300,200,2,true),new int[]{200,200}));
         check(java.util.Arrays.equals(Meter.bounds(200,500,2,false),new int[]{200,90}));

@@ -17,9 +17,6 @@ final class Meter {
         if(plug<=0 || uv<1000000 || uv>50000000 || ua<=0 || ua>10000000) return Double.NaN;
         return uv*(double)ua/1e12;
     }
-    static double load(double input, double net) {
-        return Double.isFinite(input) && input>=0 && input<=240 && Double.isFinite(net) && input>=net ? input-net : Double.NaN;
-    }
     static double power(int ua, int mv) {
         if (Math.abs((long)ua) > 30000000 || mv < 1000 || mv > 20000) return Double.NaN;
         return ua * (double)mv / 1e9;
